@@ -1,0 +1,108 @@
+#+title: Go By Example
+
+* Go by Example
+Go is an open source programming language designed for building scalable, secure
+and reliable software. Please read the official documentation to learn more.
+
+Go by Example is a hands-on introduction to Go using annotated example programs.
+Check out the first example or browse the full list below.
+
+Unless stated otherwise, examples here assume the latest major release Go and
+may use new language features. Try to upgrade to the latest version if something
+isn't working.
+
+* Hello World
+Our first program will print the classic “hello world” message. Here’s the full source code.
+
+#+begin_src go
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("hello world")
+}
+#+end_src
+
+To run the program, put the code in hello-world.go and use go run.
+
+#+begin_src bash
+go run hello-world.go
+# hello world
+#+end_src
+
+Sometimes we’ll want to build our programs into binaries. We can do this using
+go build.
+
+#+begin_src sh
+go build hello-world.go
+#+end_src
+
+We can then execute the built binary directly.
+
+#+begin_src sh
+./hello-world
+#+end_src
+
+* Values
+Go has various value types including strings, integers, floats, booleans, etc. Here are a few basic examples.
+#+begin_src go
+package main
+
+import "fmt"
+
+func main() {
+    //Strings, which can be added together with +.
+    fmt.Println("go" + "lang")
+	
+    //Integers and floats.
+    fmt.Println("1+1 =", 1+1)
+    fmt.Println("7.0/3.0 =", 7.0/3.0)
+
+    // Booleans, with boolean operators as you’d expect.
+    fmt.Println(true && false)
+    fmt.Println(true || false)
+    fmt.Println(!true)
+}
+#+end_src
+
+#+begin_src sh
+go run values.go
+#golang
+#1+1 = 2
+#7.0/3.0 = 2.3333333333333335
+#false
+#true
+#false
+#+end_src
+* Variables
+In Go, variables are explicitly declared and used by the compiler to e.g. check type-correctness of function calls.
+#+begin_src go
+package main
+
+import "fmt"
+
+func main() {
+
+    // var declares 1 or more variables.
+    var a = "initial"
+    fmt.Println(a)
+
+    // You can declare multiple variables at once.
+    var b, c int = 1, 2
+    fmt.Println(b, c)
+
+    // Go will infer the type of initialized variables.
+    var d = true
+    fmt.Println(d)
+
+    // Variables declared without a corresponding initialization are
+    // zero-valued. For example, the zero value for an int is 0.
+    var e int
+    fmt.Println(e)
+
+    // The := syntax is shorthand for declaring and initializing a variable, e.g. for var f string = "apple" in this case. This syntax is only available inside functions.
+    f := "apple"
+    fmt.Println(f)
+}
+#+end_src
